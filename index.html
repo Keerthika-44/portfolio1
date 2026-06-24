@@ -7,13 +7,14 @@
     <link rel="stylesheet" href="./portfolio.css">
     <style>
 
-        *{
+       *{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+    
 }
-.logo{
-        color: blueviolet;
+html{
+    scroll-behavior: smooth;
 }
 nav{
     height: 15vh;
@@ -27,10 +28,15 @@ nav{
     position: sticky;
     top: 0;
     z-index: 1;
-    
+}
+.logo{
+    color:rgba(128, 0, 128, 0.621);
+    text-transform: capitalize;
+    text-shadow: 2px 3px 3px blue ;
 }
 nav>h1{
     font-size: 50px;
+
 }
 
 nav>button{
@@ -98,6 +104,22 @@ main>.left>h3{
 main>.left>h1{
     font-size:80px ;
     margin-bottom: 30px;
+    animation: typing  3s infinite steps(16)  alternate;
+    white-space:nowrap ;
+    overflow: hidden;
+    border-right: 1px solid #f4d72f;
+
+
+}
+@keyframes typing {
+from{
+    width: 0ch;
+
+}
+to{
+    width: 16ch;
+
+}    
 }
 main>.left>h2{
     font-size:60px ;
@@ -123,52 +145,197 @@ main>.right>img{
     
     width: 100%;
     object-fit: contain;
+     height: 80%;
+     border-radius: 300px;
 }
 main>.left span{
-    color: yellow;
+    color: blueviolet;
 }
-/* about section style */
 
 #about{
     padding: 100px 10%;
     background-color: #111;
     color: white;
 }
+
 #about > h1{
     text-align: center;
     text-transform: capitalize;
     font-size: 60px;
     letter-spacing: 3px;
     margin-bottom: 30px;
-
 }
-#about >p{
+
+#about > p{
     font-size: 19px;
     color: #ccc;
     width: 70%;
     text-align: center;
     margin: 0px auto;
 }
-#about >.card{
+
+#about > .card{
     background-color: #222;
     width: 80%;
     margin: 30px auto;
     padding: 15px 25px;
     border-radius: 15px;
-    /* box-shadow: 2px 3px 2px blueviolet; */
-    transition: all 0.4px ease-in;
+    transform: all 2s ease-in;
     cursor: pointer;
 }
-#about >.card:hover{
-    box-shadow: 0px 5px 8px skyblue; 
+
+#about > .card > h2{
+    text-transform: capitalize;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+    font-size: 30px;
+}
+
+#about > .card:hover{
+    box-shadow: 0px 2px 4px red;
     transform: scale(1.04);
+}
+
+#project {
+    background-color: #111;
+    padding: 100px 10%;
+    color: white;
+}
+.inner > .projectcard{
+    background-color: #333;
+    width: 350px;
+    height: 450px;
+    border-radius: 20px;
+    overflow: auto;
+    transform: all 0.3s ease-in;
+}
+::-webkit-scrollbar{
+    display: none;
+}
+.projectcard > img{
+    height: 40%;
+    width: 100%;
+}
+#project > h1{
+    text-align: center;
+    text-transform: capitalize;
+    letter-spacing: 2px;
+    font-size: 60px;
+    margin-bottom: 20px;
+}
+#project > p{
+    font-size: 19px;
+    color: #ccc;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+#project > .inner{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 20px;
+}
+
+.projectcard > h3{
+    margin: 15px;
+    text-transform: capitalize;
+    color: #f4d72f;
+}
+.projectcard > p{
+    font-size: 17px;
+    margin: 0px 15px;
+    color: #ddd;
+}
+.inner>.projectcard:hover{
+    transform: scale(1.04);
+}
+.contact{
+    padding: 100px 10%;
+    background-color: #111;
+    color: white;
+}
+
+.contact>h1{
+    text-align: center;
+    font-size: 60px;
+    letter-spacing: 1.4px;
+    margin-bottom: 30px;
 
 }
-#about  >.card>h2{
-    text-transform: capitalize;
-    letter-spacing: 1px;
-    font-size: 35px;
-    margin-bottom: 8px;
+.contact>p{
+    text-align: center;
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+.contact>form{
+    background-color:#222;
+    width: 70%;
+    margin: 0px auto;
+    padding: 15px 25px;
+}
+.contact>form>input{
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    background-color: #111;
+    border-radius: 10px;
+    border: none;
+    color: white;
+}
+.contact>form>textarea{
+    width: 100%;
+    display: block;
+    background-color: #333;
+    color: white;
+    padding: 15px;
+    height: 100px;
+    resize: none;
+
+}
+.contact>form>button{
+    padding: 15px 25px;
+    border-radius: 10px;
+    background-color: white;
+    border: none;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    cursor: pointer;
+    display: block;
+    margin:0px auto;
+}
+
+footer{
+    height: 70px;
+    background-color: #222;
+    color: white;
+    display: flex;
+
+    justify-content: center;
+    align-items: end;
+    letter-spacing: 1.4px;
+
+}
+@media (max-width:900px) {
+ nav>ul{
+    display: none;
+ } 
+ main{
+    flex-direction: column;
+ } 
+ 
+}
+#project>.inner{
+    justify-content: center;
+}
+#project >.inner{
+    justify-content: center;
+}
+#about >.card{
+    width: 100%;
 }
 
     </style>
@@ -177,29 +344,28 @@ main>.left span{
 
 </head>
 <body>
-    <nav>
+      <nav>
         
         <h1 class="logo">My Portfolio</h1>
         <ul>
-            <li><a href="">Home</a></li>
-            <li><a href="">About</a></li>
-            <li><a href="">Projects</a></li>
-            <li><a href="">Contact</a></li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#project">Projects</a></li>
+            <li><a href="#contact1">Contact</a></li>
         </ul>
         <button>Contact me</button>
     </nav>
     <!-- hero  -->
-    <main>
+    <main id="home">
         <aside class="left">
-            <h3>Hello,</h3>
+            <h3 >Hello,</h3>
             <h1>I am <span>Keerthika N</span></h1>
             <h2>Web Designer</h2>
             <p>I have experience creating responsive portfolio websites using HTML, CSS, JavaScript, and React. I design the website with sections such as Home, About Me, Skills, Projects, Resume, and Contact. I focus on a clean user interface, easy navigation, and mobile responsiveness. I use CSS Flexbox and Grid for layouts and add interactive features like smooth scrolling and animations using JavaScript. I also ensure the website loads quickly and provides a good user experience on different devices.</p>
             <button>Hire me</button>
-                
         </aside>
         <aside class="right">
-            <!-- <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTRqh-Jfsux8EhcpJiPAZ2YSBn_wi2WyhJO8qN32Vzd8y0Z5HuDKEWa6cM81itwaz71FYla&s" alt=""> -->
+             <img src="./keerthiphotoclg.jpeg" alt=""> 
         </aside>
     </main>
 
@@ -224,6 +390,69 @@ main>.left span{
         </div>
        
     </section>
+
+    <section id="project">
+        <h1>my projects</h1>
+        <p>Here are some projects i have developed using HTML,CSS,Javascript and React.</p>
+
+        <div class="inner">
+            <div class="projectcard">
+            <img src="./clock.png" alt="">
+            <h3> Digital clock Application</h3>
+            <p>I designed and developed a Digital Clock Application using HTML, CSS, and JavaScript. This project displays the current time in real-time and updates automatically every second. I created an attractive clock-themed user interface with a visually appealing background and clear time display. The application uses JavaScript's Date object to fetch and display the current time in a 12-hour format with AM/PM. Through this project, I improved my skills in front-end web development, DOM manipulation, 
+                responsive design, and JavaScript functionality while focusing on both performance and user experience.</p>
+        </div>
+        <div class="projectcard">
+            <img src="./todo.png" alt="">
+            <h3>todo app</h3>
+            <p>I designed and developed a Todo Application using HTML, CSS, and JavaScript to help users organize and manage their daily tasks efficiently. The application allows users to add, edit, and delete tasks through a simple and interactive user interface. I implemented dynamic task management using JavaScript, enabling real-time updates without refreshing the page. The project demonstrates my understanding of DOM manipulation, event handling, form validation, and responsive web design. Through this project, I strengthened my front-end development
+                 skills and gained practical experience in creating user-friendly and interactive web applications.</p>
+        </div>
+        <div class="projectcard">
+            <img src="./calculator.png" alt="">
+            <h3>Calculator app</h3>
+            <p>I designed and developed a Calculator Application using HTML, CSS, and JavaScript to perform basic arithmetic operations such as addition, subtraction, multiplication, division, and percentage calculations. The application features an intuitive and user-friendly interface with responsive buttons and a display screen for input and output. I implemented the calculator logic using JavaScript to handle user inputs, perform calculations, and display accurate results instantly. This project helped me strengthen my skills in front-end development,
+                 event handling, DOM manipulation, and creating interactive web applications with a clean and responsive design.</p>
+        </div>
+        <div class="projectcard">
+            <img src="./Animation.png" alt="">
+            <h3>Animation ball</h3>
+            <p>I designed and developed an Animation Ball Application using HTML and CSS to demonstrate creative web animations and visual effects. The project features animated circular elements and a moving ball within a defined container, creating an interactive and engaging user experience. I implemented CSS animations, transitions, transforms, and keyframes to control the movement and behavior of the objects. The application also includes a simple navigation bar and a responsive layout. Through this project, I enhanced my skills in CSS animations, front-end design, responsive web development,
+                 and creating visually appealing user interfaces with smooth motion effects.</p>
+        </div>
+
+        <div class="projectcard">
+            <img src="./Weather.png" alt="">
+            <h3>weather app</h3>
+            <p>I designed and developed a Weather Application using HTML, CSS, and JavaScript that provides real-time weather information for any city. The application fetches weather data from an external API and displays details such as temperature, weather conditions, and humidity. I implemented API integration using JavaScript Fetch API and created a responsive, user-friendly interface for a better user experience. This project helped me 
+                improve my skills in API handling, asynchronous programming, DOM manipulation, and front-end web development.</p>
+        </div>
+        <div class="projectcard">
+            <img src="./ecommerce.jpeg" alt="">
+            <h3>ecommerce app</h3>
+            <p>Developed a responsive E-Commerce web application that allows users to browse products, view product details, add items to the cart, and manage purchases through an interactive user interface. The application features product listings with images, prices, and ratings, along with user authentication and cart management functionality. Built using HTML, CSS, JavaScript, React.js, and integrated APIs for dynamic product data. The project focuses on 
+                creating a smooth shopping experience with responsive design and user-friendly navigation.</p>
+        </div>
+        </div>
+    </section>
+    <!-- Contact -->
+     <section class="contact" id="contact1">
+        <h1>Contact me</h1>
+        <p>Please fill out the form below to discusss any work opportunities</p>
+        <form action="">
+            <input type="text" name="" id="" placeholder="enter your name">
+            <input type="text" placeholder="enter your email">
+            <textarea name="" id="" placeholder="your message"></textarea>
+            <button>submit</button>
+        </form>
+    </section>
+    <footer>
+        <p>Copyright &copy;MyPortfolio All Rights Reserved</p>
+    </footer>
+   
+        
+       
+    
     <script src="./app.js"></script>
     
 </body>
